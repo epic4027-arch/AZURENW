@@ -1,0 +1,46 @@
+name: AzureNW
+version: '${version}'
+main: dev.azurenw.AzureNW
+api-version: '26.1.2'
+description: Ban and mute system with a clean ban screen and Discord webhook logs.
+authors: [AzureNW]
+commands:
+  ban:
+    description: Ban a player (permanently or temporarily).
+    usage: '/ban <player> [duration|perm] [reason]'
+    permission: azurenw.ban
+  unban:
+    description: Unban a player.
+    usage: '/unban <player>'
+    permission: azurenw.unban
+  mute:
+    description: Mute a player (permanently or temporarily).
+    usage: '/mute <player> [duration|perm] [reason]'
+    permission: azurenw.mute
+  unmute:
+    description: Unmute a player.
+    usage: '/unmute <player>'
+    permission: azurenw.unmute
+  punish:
+    description: Punishment history and admin tools.
+    usage: '/punish <history|reload>'
+    permission: azurenw.history
+permissions:
+  azurenw.ban:
+    default: op
+  azurenw.unban:
+    default: op
+  azurenw.mute:
+    default: op
+  azurenw.unmute:
+    default: op
+  azurenw.history:
+    default: op
+  azurenw.reload:
+    default: op
+  azurenw.notify:
+    description: Receive staff notifications about punishments.
+    default: op
+  azurenw.exempt:
+    description: Cannot be banned or muted.
+    default: false
