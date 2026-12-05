@@ -1,0 +1,83 @@
+# AzureNW configuration (MiniMessage formatting: https://docs.advntr.dev/minimessage/format.html)
+
+server-name: "AzureNW"
+
+# Shown on the ban screen
+appeal-link: "discord.gg/UwZxQeK5c"
+
+date-format: "dd/MM/yyyy"
+timezone: "UTC"
+default-reason: "No reason specified"
+max-reason-length: 200
+permanent-label: "Permanent"
+
+# Discord logging.
+# IMPORTANT: this must be a WEBHOOK url, NOT a discord.gg invite link.
+# Discord: Channel Settings -> Integrations -> Webhooks -> New Webhook -> Copy Webhook URL
+# Example: https://discord.com/api/webhooks/123456789/abcdefg
+# Do NOT commit your real webhook url to GitHub (Discord will delete leaked webhooks).
+webhook:
+  enabled: true
+  url: ""
+  username: "AzureNW Logs"
+  avatar-url: ""
+
+# Commands a muted player cannot use (namespaces like minecraft:msg are handled automatically)
+muted-blocked-commands:
+  - msg
+  - tell
+  - w
+  - whisper
+  - r
+  - reply
+  - me
+  - say
+  - teammsg
+  - tm
+
+# Placeholders: <reason> <date> <ban_id> <time_left> <duration> <appeal> <server> <player> <staff>
+ban-screen-permanent:
+  - "<red>You are banned for <reason>."
+  - ""
+  - "<gray>Date: <white><date>"
+  - ""
+  - "<gray>Ban ID: <white>#<ban_id>"
+  - "<gray>You may be able to appeal this ban on"
+  - "<white><appeal>"
+
+ban-screen-temporary:
+  - "<red>You are temporarily banned for <reason>."
+  - ""
+  - "<gray>Time Left: <white><time_left>"
+  - ""
+  - "<gray>Ban ID: <white>#<ban_id>"
+  - "<gray>You may be able to appeal this ban on"
+  - "<white><appeal>"
+
+messages:
+  prefix: "<dark_gray>[<aqua>AzureNW<dark_gray>] <gray>"
+  usage-ban: '<prefix><red>Usage: /ban \<player> [duration|perm] [reason]'
+  usage-mute: '<prefix><red>Usage: /mute \<player> [duration|perm] [reason]'
+  usage-unban: '<prefix><red>Usage: /unban \<player>'
+  usage-unmute: '<prefix><red>Usage: /unmute \<player>'
+  usage-punish: '<prefix><red>Usage: /punish \<history|reload>'
+  invalid-duration: '<prefix><red>Invalid duration. Examples: 30m, 12h, 7d, 2w, 1mo, 1d12h (max 10y) or perm.'
+  player-not-found: '<prefix><red>Player <white><player><red> was not found. They must have joined this server before.'
+  cannot-punish-self: '<prefix><red>You cannot punish yourself.'
+  player-exempt: '<prefix><red><player> cannot be punished.'
+  already-banned: '<prefix><red><player> is already banned.'
+  already-muted: '<prefix><red><player> is already muted.'
+  not-banned: '<prefix><red><player> is not banned.'
+  not-muted: '<prefix><red><player> is not muted.'
+  ban-broadcast: '<prefix><yellow><staff> <gray>banned <yellow><player> <gray>for <white><reason> <gray>(<white><duration><gray>) <dark_gray>#<ban_id>'
+  mute-broadcast: '<prefix><yellow><staff> <gray>muted <yellow><player> <gray>for <white><reason> <gray>(<white><duration><gray>) <dark_gray>#<ban_id>'
+  unban-broadcast: '<prefix><yellow><remover> <gray>unbanned <yellow><player><gray>.'
+  unmute-broadcast: '<prefix><yellow><remover> <gray>unmuted <yellow><player><gray>.'
+  mute-received: '<prefix><red>You have been muted for <white><reason><red>. Time left: <white><time_left>'
+  muted-notice: '<prefix><red>You are muted for <white><reason><red>. Time left: <white><time_left>'
+  unmute-received: '<prefix><green>You have been unmuted.'
+  history-header: '<prefix><yellow>Punishment history of <white><player><yellow>:'
+  history-line: '<gray>#<id> <white><type> <gray>- <white><reason> <dark_gray>[<status>] <gray>by <white><staff>'
+  history-empty: '<prefix><gray><player> has no punishments.'
+  reloaded: '<prefix><green>Configuration reloaded.'
+  no-permission: '<prefix><red>You do not have permission to do that.'
