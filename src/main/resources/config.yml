@@ -24,10 +24,7 @@ webhook:
 
 # Commands a muted player cannot use (namespaces like minecraft:msg are handled automatically)
 muted-blocked-commands:
-  - msg
   - tell
-  - w
-  - whisper
   - r
   - reply
   - me
